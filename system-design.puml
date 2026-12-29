@@ -7,9 +7,14 @@ node "toontust-core" {
     component "Repository" as repository
 }
 
+node "web-client" {
+   component "React App" as react
+}
+
 database "PostgreSQL" as database
 
-user <--> controller
+user <--> react
+react <--> controller
 controller <--> service
 service <--> repository
 repository <--> database
