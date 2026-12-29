@@ -1,0 +1,21 @@
+@startuml
+
+node "Card" as card
+node "card info process" {
+    component "Card Type" as type
+    component "Card UID" as uid
+    component "Card Info" as info
+    component "Card Attribute" as attr
+    component "Card Balance" as balance
+}
+
+database "Mobile app" as database
+
+card --> type
+type --> uid
+uid --> info
+info --> attr
+attr --> balance
+balance --> database
+
+@enduml
